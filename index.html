@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grafana Cloud for The Hour Glass — Executive Summary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --orange: #FF671D;
+    --orange-light: #FFF3ED;
+    --orange-mid: #FFE0CC;
+    --dark: #1A1A2E;
+    --text: #2D2D3F;
+    --text-light: #5A5A72;
+    --bg: #FAFBFC;
+    --white: #FFFFFF;
+    --border: #E8EBF0;
+    --green: #1A7F37;
+    --green-bg: #ECFDF3;
+    --blue: #0969DA;
+    --blue-bg: #EFF6FF;
+    --purple: #6F42C1;
+    --purple-bg: #F5F0FF;
+    --teal: #0E7C86;
+    --teal-bg: #F0FDFA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .page-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 32px;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding-bottom: 40px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--orange-light);
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .header p.subtitle {
+    font-size: 16px;
+    color: var(--text-light);
+    font-weight: 400;
+  }
+
+  .header .logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--text-light);
+    font-weight: 500;
+  }
+
+  .header .logos span.brand {
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .header .logos .divider {
+    width: 1px;
+    height: 20px;
+    background: var(--border);
+  }
+
+  /* ── Gartner Section ── */
+  .gartner-section {
+    background: linear-gradient(135deg, #1A1A2E 0%, #2D2D5E 100%);
+    border-radius: 16px;
+    padding: 36px 40px;
+    margin-bottom: 40px;
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .gartner-left h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    color: #fff;
+  }
+
+  .gartner-left h2 .highlight {
+    color: var(--orange);
+  }
+
+  .gartner-left p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+  }
+
+  .gartner-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .gartner-stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .gartner-stat .value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--orange);
+    margin-bottom: 4px;
+  }
+
+  .gartner-stat .label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+  }
+
+  /* ── Section Headers ── */
+  .section {
+    margin-bottom: 40px;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+  }
+
+  .section-label.orange { color: var(--orange); }
+  .section-label.green { color: var(--green); }
+  .section-label.blue { color: var(--blue); }
+  .section-label.purple { color: var(--purple); }
+  .section-label.teal { color: var(--teal); }
+
+  .section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+
+  .section > p {
+    font-size: 15px;
+    color: var(--text-light);
+    max-width: 720px;
+    line-height: 1.7;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-top: 16px;
+  }
+
+  .card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* ── Partner Banner ── */
+  .partner-banner {
+    background: var(--orange-light);
+    border: 1px solid var(--orange-mid);
+    border-radius: 12px;
+    padding: 20px 28px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .partner-banner .icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    background: var(--orange);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: white;
+  }
+
+  .partner-banner .content h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 2px;
+  }
+
+  .partner-banner .content p {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  /* ── Priority Cards ── */
+  .priorities-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .priority-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    transition: box-shadow 0.2s;
+  }
+
+  .priority-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+
+  .priority-num {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background: var(--orange);
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .priority-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .priority-card p {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ── Capability Grid ── */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .cap-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: box-shadow 0.2s;
+  }
+
+  .cap-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+
+  .cap-card .cap-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+
+  .cap-card.network .cap-icon { background: var(--blue-bg); }
+  .cap-card.app .cap-icon { background: var(--green-bg); }
+  .cap-card.cloud .cap-icon { background: var(--purple-bg); }
+  .cap-card.endpoint .cap-icon { background: var(--teal-bg); }
+
+  .cap-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+
+  .cap-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .cap-card ul li {
+    font-size: 13px;
+    color: var(--text-light);
+    padding: 3px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .cap-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--orange);
+    font-weight: 600;
+  }
+
+  /* ── Network Detail ── */
+  .network-detail {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-top: 16px;
+  }
+
+  .network-detail h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+
+  .feature-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+  }
+
+  .feature-item {
+    font-size: 13px;
+    color: var(--text);
+    padding: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feature-item .check {
+    color: var(--green);
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  /* ── IRM Section ── */
+  .irm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .irm-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .irm-card .irm-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .irm-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+
+  .irm-card p {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  /* ── AI Section ── */
+  .ai-section {
+    background: linear-gradient(135deg, var(--orange-light) 0%, #FFF9F5 100%);
+    border: 1px solid var(--orange-mid);
+    border-radius: 16px;
+    padding: 32px;
+    margin-top: 16px;
+  }
+
+  .ai-section h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  .ai-section > p {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    line-height: 1.7;
+  }
+
+  .ai-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .ai-feature {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 16px;
+    border: 1px solid var(--orange-mid);
+  }
+
+  .ai-feature h5 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .ai-feature p {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  /* ── Customers ── */
+  .social-proof {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .social-proof .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-bottom: 20px;
+  }
+
+  .social-proof .stat {
+    text-align: center;
+  }
+
+  .social-proof .stat .val {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--dark);
+  }
+
+  .social-proof .stat .lbl {
+    font-size: 12px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .social-proof .logos-row {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-light);
+  }
+
+  .footer .confidential {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+
+  @media (max-width: 700px) {
+    .gartner-section { grid-template-columns: 1fr; }
+    .cap-grid { grid-template-columns: 1fr; }
+    .feature-list { grid-template-columns: 1fr; }
+    .irm-grid { grid-template-columns: 1fr; }
+    .ai-features { grid-template-columns: 1fr; }
+    .social-proof .stats-row { gap: 24px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- ── Header ── -->
+  <div class="header">
+    <div class="header-badge">Executive Summary</div>
+    <h1>Grafana Cloud for The Hour Glass</h1>
+    <p class="subtitle">A unified observability platform for modern retail IT</p>
+    <div class="logos">
+      <span class="brand">Grafana Labs</span>
+      <div class="divider"></div>
+      <span class="brand">iZeno</span>
+      <div class="divider"></div>
+      <span class="brand">The Hour Glass</span>
+    </div>
+  </div>
+
+  <!-- ── Gartner Section ── -->
+  <div class="gartner-section">
+    <div class="gartner-left">
+      <h2>A <span class="highlight">Gartner Magic Quadrant Leader</span> — Two Years Running</h2>
+      <p>Grafana Labs was named a <strong>Leader</strong> in the 2025 Gartner® Magic Quadrant™ for Observability Platforms — for the second consecutive year. Gartner placed Grafana Labs <strong>furthest in Completeness of Vision</strong> among 20 vendors evaluated, recognising our open, composable observability stack that gives organisations flexibility, control, and the tools to own their observability strategy.</p>
+    </div>
+    <div class="gartner-right">
+      <div class="gartner-stat">
+        <div class="value">#1</div>
+        <div class="label">Completeness<br>of Vision</div>
+      </div>
+      <div class="gartner-stat">
+        <div class="value">4.18</div>
+        <div class="label">Cost Optimisation<br>(out of 5)</div>
+      </div>
+      <div class="gartner-stat">
+        <div class="value">4.15</div>
+        <div class="label">Platform<br>Operations</div>
+      </div>
+      <div class="gartner-stat">
+        <div class="value">4.5★</div>
+        <div class="label">Gartner Peer<br>Insights Rating</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Partner Banner ── -->
+  <div class="partner-banner">
+    <div class="icon">🤝</div>
+    <div class="content">
+      <h4>Delivered by iZeno — A Strategic Partner to Grafana Labs</h4>
+      <p>iZeno is a trusted Grafana Labs channel partner in the APAC region. As The Hour Glass's existing technology partner, iZeno is uniquely positioned to deliver, implement, and support Grafana Cloud across your IT estate.</p>
+    </div>
+  </div>
+
+  <!-- ── Background ── -->
+  <div class="section">
+    <div class="section-label orange">● Background</div>
+    <h2>Understanding Your World</h2>
+    <p>The Hour Glass is one of Asia Pacific's leading luxury watch retail groups, operating <strong>55+ boutiques</strong> across Singapore, Malaysia, Australia, Japan, Thailand, Vietnam, and New Zealand. Your IT estate spans e-commerce platforms (Magento, Shopify, WooCommerce), CRM (SugarCRM), data warehousing (Snowflake), databases (MySQL), and the network infrastructure connecting your retail locations.</p>
+    <p style="margin-top: 10px;">As your business scales across geographies, so does the complexity of your IT environment — making a unified approach to monitoring and incident response increasingly critical.</p>
+  </div>
+
+  <!-- ── What We've Heard ── -->
+  <div class="section">
+    <div class="section-label green">● What We've Heard</div>
+    <h2>Your Top Priorities</h2>
+    <div class="priorities-grid">
+      <div class="priority-card">
+        <div class="priority-num">1</div>
+        <div>
+          <h3>Network Visibility</h3>
+          <p>You need to monitor network infrastructure across 55+ boutiques — device health, uptime, SNMP metrics, and alerting. This is the immediate, stated need that initiated this conversation.</p>
+        </div>
+      </div>
+      <div class="priority-card">
+        <div class="priority-num">2</div>
+        <div>
+          <h3>Tool Consolidation</h3>
+          <p>Rather than adding another point tool to your stack, there's an opportunity to adopt a single platform that covers network, applications, cloud services, and servers under one roof.</p>
+        </div>
+      </div>
+      <div class="priority-card">
+        <div class="priority-num">3</div>
+        <div>
+          <h3>Faster Incident Response</h3>
+          <p>When things break — across any layer of your stack — your team needs faster detection, clearer triage, and streamlined resolution with proper alerting and on-call routing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Network Monitoring ── -->
+  <div class="section">
+    <div class="section-label blue">● Capability</div>
+    <h2>Network Monitoring with Grafana Cloud</h2>
+    <p>Grafana Cloud provides production-ready network monitoring through Grafana Alloy and the SNMP integration — purpose-built for multi-site environments like yours.</p>
+    <div class="network-detail">
+      <h3>Out-of-the-Box Capabilities</h3>
+      <div class="feature-list">
+        <div class="feature-item"><span class="check">✓</span> SNMP v1/v2c/v3 polling via Grafana Alloy</div>
+        <div class="feature-item"><span class="check">✓</span> 4 pre-built dashboards (overview, detail, logs, flow)</div>
+        <div class="feature-item"><span class="check">✓</span> 14 pre-configured alerts (link down, high CPU, etc.)</div>
+        <div class="feature-item"><span class="check">✓</span> Cisco, Juniper, Mikrotik MIB support</div>
+        <div class="feature-item"><span class="check">✓</span> Syslog collection and analysis</div>
+        <div class="feature-item"><span class="check">✓</span> Dynamic device discovery</div>
+        <div class="feature-item"><span class="check">✓</span> Custom MIB onboarding</div>
+        <div class="feature-item"><span class="check">✓</span> Interface bandwidth, error rates, latency</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Full Platform ── -->
+  <div class="section">
+    <div class="section-label purple">● Platform</div>
+    <h2>One Platform, Full Coverage</h2>
+    <p>Grafana Cloud goes far beyond network monitoring. It's a unified observability platform that covers your entire IT estate — from network devices to e-commerce applications to cloud databases.</p>
+    <div class="cap-grid">
+      <div class="cap-card network">
+        <div class="cap-icon">🌐</div>
+        <h4>Network & Infrastructure</h4>
+        <ul>
+          <li>SNMP polling across all boutiques</li>
+          <li>Server CPU, memory, disk monitoring</li>
+          <li>Syslog aggregation and search</li>
+          <li>Interface bandwidth and uptime</li>
+        </ul>
+      </div>
+      <div class="cap-card app">
+        <div class="cap-icon">⚡</div>
+        <h4>Application Monitoring</h4>
+        <ul>
+          <li>Magento / Shopify / WooCommerce APM</li>
+          <li>SugarCRM performance tracking</li>
+          <li>Distributed tracing across services</li>
+          <li>Error tracking and log correlation</li>
+        </ul>
+      </div>
+      <div class="cap-card cloud">
+        <div class="cap-icon">☁️</div>
+        <h4>Cloud & Database</h4>
+        <ul>
+          <li>Snowflake query and cost monitoring</li>
+          <li>MySQL performance and slow queries</li>
+          <li>AWS / GCP / Azure cloud integrations</li>
+          <li>200+ data source plugins</li>
+        </ul>
+      </div>
+      <div class="cap-card endpoint">
+        <div class="cap-icon">🔍</div>
+        <h4>Synthetic & Frontend</h4>
+        <ul>
+          <li>Uptime checks for e-commerce sites</li>
+          <li>Real user monitoring (RUM)</li>
+          <li>Core Web Vitals tracking</li>
+          <li>Multi-region availability testing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Alerting & IRM ── -->
+  <div class="section">
+    <div class="section-label teal">● Incident Response</div>
+    <h2>Unified Alerting & Incident Response</h2>
+    <p>Replace alert fatigue with a single, intelligent alerting pipeline — connected to on-call routing and incident management workflows, all within the same platform.</p>
+    <div class="irm-grid">
+      <div class="irm-card">
+        <div class="irm-icon">🔔</div>
+        <h4>Multi-Signal Alerting</h4>
+        <p>Unified alert rules across metrics, logs, and traces. Reduce noise with grouping, silencing, and inhibition rules.</p>
+      </div>
+      <div class="irm-card">
+        <div class="irm-icon">📟</div>
+        <h4>On-Call Management</h4>
+        <p>Schedule rotations, escalation chains, and notify via Slack, Teams, PagerDuty, or phone. No separate tool required.</p>
+      </div>
+      <div class="irm-card">
+        <div class="irm-icon">🚨</div>
+        <h4>Incident Workflows</h4>
+        <p>Declare incidents, assign roles, run timelines, and produce post-mortems — all connected to your observability data.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Grafana Assistant ── -->
+  <div class="section">
+    <div class="section-label orange">● AI-Powered</div>
+    <h2>Grafana Assistant</h2>
+    <div class="ai-section">
+      <h3>Your AI Co-Pilot for Observability</h3>
+      <p>Grafana Assistant uses AI to accelerate every stage of the incident lifecycle — from detection to resolution. It helps your team move faster, reduce cognitive load, and continuously improve.</p>
+      <div class="ai-features">
+        <div class="ai-feature">
+          <h5>🔬 AI Investigations</h5>
+          <p>Automatically correlates metrics, logs, and traces to surface probable root causes — reducing MTTR significantly.</p>
+        </div>
+        <div class="ai-feature">
+          <h5>💬 Natural Language Queries</h5>
+          <p>Ask questions in plain English — "Show me error rates for the Singapore e-commerce site" — and get instant answers.</p>
+        </div>
+        <div class="ai-feature">
+          <h5>📊 Dashboard Generation</h5>
+          <p>Describe what you need and Assistant builds the dashboard for you — no PromQL or LogQL expertise required.</p>
+        </div>
+        <div class="ai-feature">
+          <h5>📝 Knowledge Capture</h5>
+          <p>Automatically documents incident learnings and runbooks, building institutional knowledge over time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Social Proof ── -->
+  <div class="section">
+    <div class="section-label green">● Trusted Globally</div>
+    <h2>Why Organisations Choose Grafana</h2>
+    <div class="social-proof">
+      <div class="stats-row">
+        <div class="stat">
+          <div class="val">25M+</div>
+          <div class="lbl">Users Worldwide</div>
+        </div>
+        <div class="stat">
+          <div class="val">5,000+</div>
+          <div class="lbl">Customers</div>
+        </div>
+        <div class="stat">
+          <div class="val">91%</div>
+          <div class="lbl">Would Recommend</div>
+        </div>
+        <div class="stat">
+          <div class="val">200+</div>
+          <div class="lbl">Integrations</div>
+        </div>
+      </div>
+      <div class="logos-row">
+        Trusted by <strong>Bloomberg</strong>, <strong>Citigroup</strong>, <strong>Dell Technologies</strong>, <strong>Salesforce</strong>, <strong>Microsoft</strong>, <strong>ASOS</strong>, <strong>TomTom</strong>, and thousands more.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <div class="footer">
+    <div class="confidential">Confidential — For The Hour Glass Leadership Team</div>
+    <p>Prepared by Grafana Labs & iZeno · April 2026</p>
+  </div>
+
+</div>
+</body>
+</html>
